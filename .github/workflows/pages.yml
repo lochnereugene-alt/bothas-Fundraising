@@ -30,6 +30,10 @@ jobs:
           node --check public/assets/site.js
       - name: Run fundraiser smoke checks
         run: python scripts/smoke_test.py
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+      - name: Check PayPal webhook TypeScript
+        run: deno check supabase/functions/paypal-webhook/index.ts
 
   deploy:
     needs: validate

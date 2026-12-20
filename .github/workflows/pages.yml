@@ -1,4 +1,4 @@
-name: Publish fundraiser preview
+name: Validate and publish fundraiser preview
 
 on:
   push:
@@ -15,7 +15,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check public/assets/config.js
+          node --check public/assets/site.js
+      - name: Run fundraiser smoke checks
+        run: python scripts/smoke_test.py
+
   deploy:
+    needs: validate
     environment:
       name: github-pages
     runs-on: ubuntu-latest

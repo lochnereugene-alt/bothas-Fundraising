@@ -1,0 +1,4 @@
+project_id = "bothas-fundraiser"
+
+[functions.paypal-webhook]
+verify_jwt = false

@@ -70,3 +70,9 @@ h1{max-width:760px;margin:0;font-size:clamp(3rem,6.3vw,6.1rem)}
 .urgent-banner{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 0 20px;padding:17px 22px;border:2px solid #a52d25;border-radius:14px;background:#fff0ed;color:#8e211c;text-align:center;font-size:clamp(.9rem,1.8vw,1.2rem);font-weight:900;letter-spacing:.045em;box-shadow:0 8px 22px rgba(142,33,28,.10)}
 .urgent-label{flex:none;padding:5px 10px;border-radius:6px;background:#a52d25;color:#fff;font-size:.72rem;letter-spacing:.12em}
 @media(max-width:600px){.urgent-banner{align-items:flex-start;gap:8px;flex-direction:column;padding:15px 17px}.urgent-label{font-size:.68rem}}
+
+/* Urgent fundraiser message is part of the main hero, not a detached banner. */
+.hero-urgent{display:inline-flex;align-items:center;margin:0 0 20px;padding:10px 15px;border-radius:8px;background:#a52d25;color:#fff;font-size:clamp(.78rem,1.4vw,1rem);font-weight:950;letter-spacing:.07em;box-shadow:0 8px 20px rgba(142,33,28,.2)}
+.hero h1{font-size:clamp(2.5rem,5.4vw,5.2rem);overflow-wrap:anywhere}
+.story-section{grid-template-columns:1fr;max-width:1000px;margin:0 auto}
+.story-copy{max-width:850px}
